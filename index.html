@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replit Omnichannel AI Chatbot — Complete Build Prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Cabinet+Grotesk:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --surface2: #f0ebe3;
+  --border: rgba(0,0,0,0.10);
+  --border2: rgba(0,0,0,0.16);
+  --text: #1a1714;
+  --text2: #5a534a;
+  --text3: #9a8f82;
+  --accent: #1a3a2a;
+  --accent-light: #2d6a4a;
+  --accent-bg: #eaf4ee;
+  --gold: #8b6914;
+  --gold-bg: #fdf3dc;
+  --red: #8b1a1a;
+  --red-bg: #fdf0f0;
+  --blue: #1a2f5a;
+  --blue-bg: #eef2fb;
+  --purple: #3a1a5a;
+  --purple-bg: #f2eefb;
+  --code-bg: #1e1e1e;
+  --code-text: #d4d4d4;
+  --code-green: #6a9955;
+  --code-blue: #569cd6;
+  --code-yellow: #dcdcaa;
+  --code-orange: #ce9178;
+  --code-red: #f44747;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,244,239,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-brand {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--accent);
+  white-space: nowrap;
+  padding: 0.9rem 1.5rem 0.9rem 0;
+  border-right: 1px solid var(--border);
+  margin-right: 0.5rem;
+  letter-spacing: -0.01em;
+}
+nav a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text3);
+  text-decoration: none;
+  padding: 0.9rem 0.8rem;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+nav a:hover { color: var(--accent); }
+
+/* HERO */
+.hero {
+  padding: 5rem 3rem 4rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle at top right, rgba(26,58,42,0.05), transparent 60%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  background: var(--accent-bg);
+  border: 1px solid rgba(45,106,74,0.25);
+  padding: 4px 12px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+}
+.hero h1 em {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent-light);
+}
+.hero-desc {
+  max-width: 600px;
+  color: var(--text2);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  background: var(--bg);
+}
+.pill-green { border-color: rgba(45,106,74,0.3); color: var(--accent-light); background: var(--accent-bg); }
+.pill-gold { border-color: rgba(139,105,20,0.3); color: var(--gold); background: var(--gold-bg); }
+
+/* PAGE SECTIONS */
+.page-section {
+  padding: 5rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.page-section:nth-child(even) { background: var(--surface); }
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--accent-light);
+}
+
+h2 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+h2 em {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent-light);
+}
+
+h3 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 1.5rem 0 0.5rem;
+}
+
+/* INFO BOXES */
+.box {
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 14px;
+  line-height: 1.8;
+  border-left: 3px solid;
+}
+.box-green { background: var(--accent-bg); border-color: var(--accent-light); color: var(--accent); }
+.box-gold { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
+.box-red { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+.box-blue { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+.box strong { font-weight: 700; }
+
+/* CODE BLOCKS */
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+  margin: 1rem 0;
+  white-space: pre;
+}
+pre .c { color: var(--code-green); }
+pre .s { color: var(--code-orange); }
+pre .k { color: var(--code-blue); }
+pre .f { color: var(--code-yellow); }
+pre .n { color: #9cdcfe; }
+pre .p { color: #808080; }
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: rgba(0,0,0,0.07);
+  padding: 1px 5px;
+  color: var(--accent);
+}
+
+/* THE PROMPT BLOCK */
+.prompt-block {
+  background: var(--code-bg);
+  color: #e8e8e8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.8;
+  padding: 2rem;
+  position: relative;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prompt-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.2rem;
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin: -2rem -2rem 1.5rem;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.06em;
+}
+.copy-btn {
+  font-size: 11px;
+  padding: 3px 10px;
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.15); }
+.copy-btn.copied { color: #6a9955; }
+
+.prompt-section-header {
+  color: #569cd6;
+  font-weight: 700;
+}
+.prompt-comment {
+  color: #6a9955;
+}
+.prompt-value {
+  color: #ce9178;
+}
+.prompt-key {
+  color: #9cdcfe;
+}
+.prompt-important {
+  color: #dcdcaa;
+}
+
+/* TEMPLATE GRID */
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+.template-card {
+  background: var(--surface);
+  padding: 1.1rem 1.3rem;
+  transition: background 0.15s;
+  border-left: 3px solid transparent;
+}
+.template-card:hover { background: var(--bg); }
+.template-card.ecom { border-left-color: var(--accent-light); }
+.template-card.support { border-left-color: var(--blue); }
+.template-card.lead { border-left-color: var(--gold); }
+.template-card.hr { border-left-color: #7a3a7a; }
+.template-card.ops { border-left-color: #3a5a7a; }
+.tc-num { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-bottom: 3px; }
+.tc-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; line-height: 1.3; }
+.tc-desc { font-size: 11px; color: var(--text3); line-height: 1.5; }
+.tc-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  margin-top: 5px;
+}
+.tag-ecom { background: var(--accent-bg); color: var(--accent-light); }
+.tag-support { background: var(--blue-bg); color: var(--blue); }
+.tag-lead { background: var(--gold-bg); color: var(--gold); }
+.tag-hr { background: #f6eef6; color: #7a3a7a; }
+.tag-ops { background: #eef3f8; color: #3a5a7a; }
+.tag-health { background: #fdeef8; color: #8a1a6a; }
+.tag-edu { background: #f3f8ee; color: #3a5a2a; }
+
+/* INTEGRATION TABLE */
+.int-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 13px;
+}
+.int-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border2);
+}
+.int-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.int-table tr:hover td { background: var(--bg); }
+.int-table code { font-size: 11px; }
+
+/* ARCH DIAGRAM */
+.arch-box {
+  border: 1px solid var(--border2);
+  padding: 2rem;
+  margin: 1.5rem 0;
+  background: var(--surface);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.6;
+}
+
+/* FEATURE LIST */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+  margin: 1rem 0;
+}
+.feature-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.feature-item::before {
+  content: '✓';
+  color: var(--accent-light);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* STEPS */
+.steps { counter-reset: step; margin: 1.5rem 0; }
+.step {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  counter-increment: step;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-content h4 { margin: 0 0 4px; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--text); }
+.step-content p { font-size: 13px; color: var(--text2); margin: 0; }
+
+/* FOOTER */
+footer {
+  padding: 2.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.footer-brand { font-weight: 800; font-size: 13px; color: var(--accent); }
+.footer-note { font-size: 12px; color: var(--text3); }
+
+@media (max-width: 768px) {
+  .page-section { padding: 3rem 1.5rem; }
+  .hero { padding: 3rem 1.5rem 2.5rem; }
+  nav { padding: 0 1rem; }
+  pre, .prompt-block { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">AI CHATBOT BUILDER</div>
+  <a href="#why-langgraph">Why LangGraph</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#replit-prompt">Replit Prompt</a>
+  <a href="#templates">100 Templates</a>
+  <a href="#platforms">Integrations</a>
+  <a href="#features">Features</a>
+  <a href="#deploy">Deploy Guide</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Production-Ready — Not a Demo</div>
+  <h1>Build an Omnichannel AI Chatbot<br>on Replit with <em>LangGraph</em></h1>
+  <p class="hero-desc">WhatsApp · Instagram · Facebook · Telegram · Web Widget · Voice · Image understanding. 100 production templates, zero n8n hallucinations. Handles 1,000s of records in plain English. Integrates with Shopify, WordPress, any CMS, any CRM.</p>
+  <div class="hero-pills">
+    <span class="pill pill-green">LangGraph (not n8n)</span>
+    <span class="pill pill-green">RAG — No Hallucinations</span>
+    <span class="pill pill-green">Multi-platform</span>
+    <span class="pill pill-gold">Comment Replies</span>
+    <span class="pill pill-gold">Voice + Image</span>
+    <span class="pill">100 Templates</span>
+    <span class="pill">Shopify · WooCommerce</span>
+    <span class="pill">PostgreSQL · pgvector</span>
+    <span class="pill">Download-Ready Code</span>
+  </div>
+</div>
+
+<!-- SECTION 1: WHY LANGGRAPH -->
+<div id="why-langgraph" class="page-section">
+  <div class="section-eyebrow">Section 01</div>
+  <h2>Why <em>LangGraph</em> — Not n8n, Not LangChain Alone</h2>
+
+  <div class="box box-red">
+    <strong>The n8n problem:</strong> n8n's AI nodes pass unstructured text between steps. There's no real state management — each node re-interprets the previous node's output using an LLM, which introduces hallucination at every junction. When your DB has 10,000 products and a customer asks "do you have red Nike shoes under PKR 5,000?", n8n's AI nodes invent an answer instead of querying the real database.
+  </div>
+
+  <div class="box box-green">
+    <strong>LangGraph's fix:</strong> Every step is an explicit Python node with typed inputs and outputs. State is a dataclass — not a blob of text. The LLM is only called to classify intent or generate the final response. The actual data retrieval is pure Python hitting your real database. Zero hallucination on data because data retrieval bypasses the LLM entirely.
+  </div>
+
+  <h3>LangGraph vs n8n vs LangChain — Honest Comparison</h3>
+  <table class="int-table">
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>n8n</th>
+        <th>LangChain (only)</th>
+        <th>LangGraph ✓</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Stateful conversation memory</td><td>❌ Loses context on each node</td><td>⚠️ Basic, no persistence</td><td>✅ Persisted state per session</td></tr>
+      <tr><td>Multi-agent coordination</td><td>❌ Single flow</td><td>⚠️ Fragile agent loops</td><td>✅ Graph of specialised agents</td></tr>
+      <tr><td>Real database queries</td><td>❌ LLM guesses the answer</td><td>⚠️ Needs custom chains</td><td>✅ Python nodes hit real DB</td></tr>
+      <tr><td>Hallucination control</td><td>❌ High — LLM decides logic</td><td>⚠️ Medium — depends on setup</td><td>✅ Low — LLM only generates text</td></tr>
+      <tr><td>Scale to 10,000+ records</td><td>❌ Token limit issues</td><td>⚠️ With chunking</td><td>✅ pgvector + RAG handles millions</td></tr>
+      <tr><td>Human-in-the-loop escalation</td><td>❌ Manual workaround</td><td>⚠️ Needs custom code</td><td>✅ Built-in node type</td></tr>
+      <tr><td>Retry / fault tolerance</td><td>❌ Re-run entire flow</td><td>⚠️ Custom error handlers</td><td>✅ Node-level retry with checkpoints</td></tr>
+      <tr><td>Voice + image inputs</td><td>⚠️ Needs many nodes</td><td>⚠️ Add-on chains</td><td>✅ Multimodal nodes native</td></tr>
+      <tr><td>Production on Replit</td><td>⚠️ Limited scalability</td><td>✅ Works</td><td>✅ First-class support</td></tr>
+      <tr><td>WhatsApp + Instagram native</td><td>⚠️ Via webhooks, brittle</td><td>⚠️ Custom integrations</td><td>✅ Webhook receivers as nodes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 2: ARCHITECTURE -->
+<div id="architecture" class="page-section">
+  <div class="section-eyebrow">Section 02</div>
+  <h2>System <em>Architecture</em></h2>
+
+  <div class="arch-box">┌─────────────────────────────────────────────────────────────────────────────┐
+│                     OMNICHANNEL AI CHATBOT — SYSTEM MAP                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  INCOMING CHANNELS                  FASTAPI WEBHOOK ROUTER
+  ─────────────────                  ──────────────────────
+  WhatsApp (Meta Cloud API)  ──────► POST /webhook/whatsapp
+  Instagram DM               ──────► POST /webhook/instagram
+  Instagram Comments         ──────► POST /webhook/ig-comments
+  Facebook Messenger         ──────► POST /webhook/facebook
+  Facebook Comments          ──────► POST /webhook/fb-comments
+  Telegram                   ──────► POST /webhook/telegram
+  Web Chat Widget            ──────► POST /webhook/webchat
+  Voice (Twilio/Whisper)     ──────► POST /webhook/voice
+                                              │
+                                              ▼
+                                   ┌─────────────────────┐
+                                   │  MESSAGE NORMALIZER  │
+                                   │  text/image/voice    │
+                                   │  → unified format    │
+                                   └──────────┬──────────┘
+                                              │
+                                              ▼
+                              ┌───────────────────────────────┐
+                              │     LANGGRAPH STATE MACHINE    │
+                              │                               │
+                              │  [INTENT CLASSIFIER NODE]     │
+                              │   Uses LLM to classify:       │
+                              │   order_query / product_search │
+                              │   complaint / lead_capture    │
+                              │   booking / faq / escalate    │
+                              │           │                   │
+                              │    ┌──────┴──────────┐       │
+                              │    ▼                  ▼       │
+                              │ [DATA NODE]    [LLM NODE]     │
+                              │  Pure Python   Only for       │
+                              │  DB/API calls  generating     │
+                              │  Zero LLM      natural text   │
+                              │  = Zero halluc              │
+                              │           │                   │
+                              │    [MEMORY NODE]              │
+                              │    pgvector session store     │
+                              │           │                   │
+                              │  [ESCALATION CHECK NODE]      │
+                              │    Human-in-loop if needed    │
+                              └───────────┬───────────────────┘
+                                          │
+                             ┌────────────┼────────────┐
+                             ▼            ▼            ▼
+                        DATABASE     INTEGRATIONS   RESPONSE
+                        ─────────   ─────────────  ────────
+                        PostgreSQL  Shopify API    WhatsApp reply
+                        pgvector    WooCommerce    Instagram DM
+                        Redis cache WordPress      Comment reply
+                        1M+ records Stripe         Telegram msg
+                                    HubSpot        Voice TTS
+                                    Any REST API   Web widget msg</div>
+
+  <h3>File / Project Structure on Replit</h3>
+  <pre>
+<span class="c"># REPLIT PROJECT STRUCTURE</span>
+<span class="n">omnichannel-chatbot/</span>
+<span class="n">│</span>
+<span class="n">├── main.py</span>                  <span class="c"># FastAPI entry point + webhook router</span>
+<span class="n">├── .env</span>                      <span class="c"># All API keys (never committed)</span>
+<span class="n">├── requirements.txt</span>
+<span class="n">│</span>
+<span class="n">├── graph/</span>                    <span class="c"># LangGraph state machine</span>
+<span class="n">│   ├── state.py</span>              <span class="c"># ChatState dataclass</span>
+<span class="n">│   ├── nodes/</span>
+<span class="n">│   │   ├── intent.py</span>         <span class="c"># Intent classification node</span>
+<span class="n">│   │   ├── retrieval.py</span>      <span class="c"># RAG retrieval from pgvector</span>
+<span class="n">│   │   ├── data_query.py</span>     <span class="c"># Pure Python DB queries (no LLM)</span>
+<span class="n">│   │   ├── response_gen.py</span>   <span class="c"># LLM response generation</span>
+<span class="n">│   │   ├── memory.py</span>         <span class="c"># Conversation memory management</span>
+<span class="n">│   │   ├── escalation.py</span>     <span class="c"># Human handoff logic</span>
+<span class="n">│   │   ├── image_handler.py</span>  <span class="c"># Vision API for image inputs</span>
+<span class="n">│   │   └── voice_handler.py</span>  <span class="c"># Whisper transcription</span>
+<span class="n">│   └── graph.py</span>              <span class="c"># Graph assembly + edges</span>
+<span class="n">│</span>
+<span class="n">├── channels/</span>                  <span class="c"># Platform webhook handlers</span>
+<span class="n">│   ├── whatsapp.py</span>
+<span class="n">│   ├── instagram.py</span>
+<span class="n">│   ├── instagram_comments.py</span>
+<span class="n">│   ├── facebook.py</span>
+<span class="n">│   ├── facebook_comments.py</span>
+<span class="n">│   ├── telegram.py</span>
+<span class="n">│   ├── web_widget.py</span>
+<span class="n">│   └── voice.py</span>
+<span class="n">│</span>
+<span class="n">├── integrations/</span>              <span class="c"># Third-party integrations</span>
+<span class="n">│   ├── shopify.py</span>
+<span class="n">│   ├── woocommerce.py</span>
+<span class="n">│   ├── wordpress.py</span>
+<span class="n">│   ├── stripe.py</span>
+<span class="n">│   ├── hubspot.py</span>
+<span class="n">│   ├── salesforce.py</span>
+<span class="n">│   └── custom_api.py</span>
+<span class="n">│</span>
+<span class="n">├── templates/</span>                 <span class="c"># 100 production chatbot configs</span>
+<span class="n">│   ├── ecommerce/</span>             <span class="c"># 001–025</span>
+<span class="n">│   ├── support/</span>               <span class="c"># 026–045</span>
+<span class="n">│   ├── lead_gen/</span>              <span class="c"># 046–060</span>
+<span class="n">│   ├── hr/</span>                    <span class="c"># 061–072</span>
+<span class="n">│   ├── healthcare/</span>            <span class="c"># 073–080</span>
+<span class="n">│   ├── education/</span>             <span class="c"># 081–088</span>
+<span class="n">│   └── operations/</span>            <span class="c"># 089–100</span>
+<span class="n">│</span>
+<span class="n">├── db/</span>
+<span class="n">│   ├── models.py</span>              <span class="c"># SQLAlchemy models</span>
+<span class="n">│   ├── migrations/</span>
+<span class="n">│   └── vector_store.py</span>        <span class="c"># pgvector operations</span>
+<span class="n">│</span>
+<span class="n">├── widget/</span>
+<span class="n">│   ├── chatbot.html</span>           <span class="c"># Embeddable widget</span>
+<span class="n">│   └── widget.js</span>              <span class="c"># &lt;script&gt; tag embed code</span>
+<span class="n">│</span>
+<span class="n">└── dashboard/</span>
+<span class="n">    ├── app.py</span>                 <span class="c"># Admin dashboard (Streamlit)</span>
+<span class="n">    └── analytics.py</span>           <span class="c"># Conversation analytics</span></pre>
+</div>
+
+<!-- SECTION 3: REPLIT PROMPT -->
+<div id="replit-prompt" class="page-section">
+  <div class="section-eyebrow">Section 03 — Copy This Into Replit AI</div>
+  <h2>The Complete <em>Replit Build Prompt</em></h2>
+
+  <div class="box box-gold">
+    <strong>How to use:</strong> Open Replit → New Repl → Python → Open Replit AI Agent (the AI tab) → Paste this entire prompt. Replit AI will scaffold the entire project, install dependencies, and set up the file structure automatically. Then follow the integration instructions in Section 05.
+  </div>
+
+  <div class="prompt-block">
+<div class="prompt-label">
+  <span>REPLIT AI AGENT PROMPT — OMNICHANNEL CHATBOT SYSTEM</span>
+  <button class="copy-btn" id="copy-main" onclick="copyPrompt('main-prompt', 'copy-main')">Copy</button>
+</div>
+<span id="main-prompt">
+<span class="prompt-comment">###############################################################</span>
+<span class="prompt-comment">#  REPLIT AI — BUILD OMNICHANNEL AI CHATBOT SYSTEM           #</span>
+<span class="prompt-comment">#  Production-grade, scalable, zero hallucination             #</span>
+<span class="prompt-comment">###############################################################</span>
+
+<span class="prompt-section-header">== PROJECT GOAL ==</span>
+
+Build a complete, production-ready, omnichannel AI chatbot system
+using Python, FastAPI, and LangGraph. The system must:
+
+1. Receive messages from WhatsApp Business API, Instagram DM,
+   Instagram Comments, Facebook Messenger, Facebook Comments,
+   Telegram, and a web chat widget.
+2. Process each message through a LangGraph state machine that
+   classifies intent, retrieves real data from PostgreSQL
+   (NOT via LLM — pure Python SQL), and generates a natural
+   language response using Claude API.
+3. Reply to the original channel automatically.
+4. Support voice messages (transcribe via OpenAI Whisper),
+   image inputs (describe via Claude Vision), and plain text.
+5. Handle 1,000,000+ product/customer records using pgvector
+   RAG — plain English queries hit real database.
+6. Include 100 production-ready chatbot templates.
+7. Provide a downloadable embeddable web widget.
+8. Include an admin dashboard to view all conversations.
+
+<span class="prompt-section-header">== TECH STACK ==</span>
+
+- Language: Python 3.11+
+- Web framework: FastAPI + Uvicorn
+- AI Orchestration: LangGraph + LangChain
+- LLM: Anthropic Claude (claude-sonnet-4-5) via API
+- Database: PostgreSQL (Neon free tier) + SQLAlchemy
+- Vector DB: pgvector extension (semantic search for RAG)
+- Cache: Redis (Upstash free tier) for session memory
+- File storage: Cloudinary or S3 for media
+- Admin dashboard: Streamlit
+- Deployment: Replit Deployments (always-on)
+
+<span class="prompt-section-header">== ENVIRONMENT VARIABLES (.env) ==</span>
+
+Create a .env file with these variables (user will fill values):
+
+<span class="prompt-value">ANTHROPIC_API_KEY=</span>
+<span class="prompt-value">DATABASE_URL=postgresql://user:pass@host/dbname</span>
+<span class="prompt-value">REDIS_URL=redis://localhost:6379</span>
+
+<span class="prompt-comment"># WhatsApp (Meta Cloud API)</span>
+<span class="prompt-value">WHATSAPP_TOKEN=</span>
+<span class="prompt-value">WHATSAPP_PHONE_NUMBER_ID=</span>
+<span class="prompt-value">WHATSAPP_VERIFY_TOKEN=my_custom_verify_token_123</span>
+
+<span class="prompt-comment"># Instagram + Facebook (same Meta App)</span>
+<span class="prompt-value">META_APP_SECRET=</span>
+<span class="prompt-value">META_PAGE_ACCESS_TOKEN=</span>
+<span class="prompt-value">INSTAGRAM_BUSINESS_ACCOUNT_ID=</span>
+<span class="prompt-value">FACEBOOK_PAGE_ID=</span>
+
+<span class="prompt-comment"># Telegram</span>
+<span class="prompt-value">TELEGRAM_BOT_TOKEN=</span>
+
+<span class="prompt-comment"># Shopify (optional integration)</span>
+<span class="prompt-value">SHOPIFY_SHOP_URL=</span>
+<span class="prompt-value">SHOPIFY_ACCESS_TOKEN=</span>
+
+<span class="prompt-comment"># WooCommerce (optional)</span>
+<span class="prompt-value">WOO_URL=</span>
+<span class="prompt-value">WOO_CONSUMER_KEY=</span>
+<span class="prompt-value">WOO_CONSUMER_SECRET=</span>
+
+<span class="prompt-comment"># Twilio Voice (optional)</span>
+<span class="prompt-value">TWILIO_ACCOUNT_SID=</span>
+<span class="prompt-value">TWILIO_AUTH_TOKEN=</span>
+<span class="prompt-value">OPENAI_API_KEY=</span>
+
+<span class="prompt-section-header">== REQUIREMENTS.TXT ==</span>
+
+Generate a requirements.txt with exact versions:
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+langgraph==0.2.0
+langchain==0.3.0
+langchain-anthropic==0.3.0
+langchain-community==0.3.0
+anthropic==0.40.0
+sqlalchemy==2.0.36
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
+pgvector==0.3.6
+alembic==1.14.0
+redis==5.2.0
+httpx==0.28.0
+python-dotenv==1.0.1
+pydantic==2.10.0
+python-multipart==0.0.18
+openai==1.58.0
+pillow==11.0.0
+streamlit==1.41.0
+celery==5.4.0
+
+<span class="prompt-section-header">== DATABASE SCHEMA ==</span>
+
+Create database/models.py with SQLAlchemy models:
+
+<span class="prompt-comment"># conversations table</span>
+- id (UUID primary key)
+- session_id (string, indexed)
+- channel (enum: whatsapp/instagram/facebook/telegram/web)
+- user_id (string - phone/IG ID/etc)
+- user_name (string, nullable)
+- created_at (datetime)
+- updated_at (datetime)
+- status (enum: active/escalated/resolved)
+- template_id (string, nullable)
+- metadata (JSONB)
+
+<span class="prompt-comment"># messages table</span>
+- id (UUID)
+- conversation_id (FK to conversations)
+- role (enum: user/assistant/system)
+- content (text)
+- message_type (enum: text/image/voice/document)
+- media_url (string, nullable)
+- intent (string, nullable)
+- created_at (datetime)
+- tokens_used (integer, nullable)
+
+<span class="prompt-comment"># knowledge_base table (for RAG)</span>
+- id (UUID)
+- source_type (enum: product/faq/policy/custom)
+- title (string)
+- content (text)
+- embedding (vector(1536))   -- pgvector
+- metadata (JSONB)
+- updated_at (datetime)
+
+<span class="prompt-comment"># chatbot_templates table</span>
+- id (string, e.g. "ecom_order_tracking")
+- name (string)
+- description (text)
+- system_prompt (text)
+- intents (JSONB array)
+- responses (JSONB)
+- is_active (boolean)
+
+<span class="prompt-section-header">== LANGGRAPH STATE MACHINE ==</span>
+
+<span class="prompt-comment"># graph/state.py</span>
+Create a typed state dataclass:
+
+class ChatState(TypedDict):
+    session_id: str
+    channel: str
+    user_id: str
+    user_message: str
+    message_type: str          <span class="prompt-comment"># text/image/voice</span>
+    media_url: Optional[str]
+    intent: Optional[str]
+    intent_confidence: float
+    retrieved_context: str     <span class="prompt-comment"># from pgvector RAG</span>
+    db_query_result: dict      <span class="prompt-comment"># from real database</span>
+    response: Optional[str]
+    conversation_history: list
+    should_escalate: bool
+    escalation_reason: Optional[str]
+    template_id: Optional[str]
+    metadata: dict
+
+<span class="prompt-comment"># graph/nodes/intent.py</span>
+Create an intent classification node. Use Claude to classify
+the user message into one of these intents:
+- order_status (query about existing order)
+- product_search (looking for a product)
+- product_info (details about specific product)
+- price_inquiry (asking about price)
+- complaint (unhappy customer)
+- return_request (wants to return)
+- lead_capture (interested buyer, no purchase yet)
+- appointment_booking (wants to schedule)
+- faq (general question answered in knowledge base)
+- payment_issue (payment problem)
+- human_agent (explicitly wants human)
+- custom (template-specific intents)
+
+IMPORTANT: The LLM ONLY classifies the intent.
+It does NOT answer the question. Return a JSON with:
+{intent: str, confidence: float, entities: dict}
+
+<span class="prompt-comment"># graph/nodes/data_query.py</span>
+Create a pure Python data retrieval node. NO LLM CALLS.
+Based on the intent, run the appropriate SQL/API query:
+
+- order_status → SELECT from orders WHERE order_number = ?
+- product_search → SELECT from products with filters
+- product_info → SELECT from products WHERE sku = ?
+- return_request → SELECT from orders, INSERT to return_requests
+- appointment_booking → SELECT available_slots, INSERT booking
+
+This node returns real data. Zero hallucination possible
+because no LLM is involved in this node.
+
+<span class="prompt-comment"># graph/nodes/retrieval.py</span>
+Create a RAG retrieval node using pgvector.
+- Embed the user query using text-embedding-3-small
+- Run cosine similarity search against knowledge_base table
+- Return top 5 most relevant chunks
+- This handles FAQs, policies, product descriptions
+- Supports millions of records without hallucination
+
+<span class="prompt-comment"># graph/nodes/response_gen.py</span>
+Create the LLM response generation node.
+- Input: intent, db_query_result, retrieved_context,
+         conversation_history, template system_prompt
+- The LLM receives REAL data. It only writes the response.
+- It cannot invent data because real data is injected.
+- Use Claude claude-sonnet-4-5 with max_tokens=500
+- Format response for the target channel
+  (WhatsApp: plain text + emojis, Instagram: short,
+   Web: markdown allowed)
+
+<span class="prompt-comment"># graph/nodes/escalation.py</span>
+Create escalation detection node:
+- If intent == human_agent → escalate immediately
+- If complaint AND confidence > 0.85 → escalate
+- If 3 consecutive unclear intents → escalate
+- Send notification to admin (Telegram or email)
+- Mark conversation status = escalated in DB
+
+<span class="prompt-comment"># graph/nodes/memory.py</span>
+Create conversation memory node using Redis:
+- Store last 20 messages per session in Redis
+- Key: f"chat:{channel}:{user_id}"
+- TTL: 24 hours
+- On each turn, prepend history to LLM context
+- Summarise history if > 2000 tokens (auto-summarise)
+
+<span class="prompt-comment"># graph/nodes/image_handler.py</span>
+Create image processing node:
+- Download media_url (WhatsApp/Instagram send image URLs)
+- Call Claude claude-sonnet-4-5 with vision
+- Describe the image in context of the business
+- Common use: customer sends product photo for support
+- Return description as text for the intent classifier
+
+<span class="prompt-comment"># graph/nodes/voice_handler.py</span>
+Create voice processing node:
+- Download audio file from media_url
+- Transcribe using OpenAI Whisper API
+- Return transcription as text
+- Continue through normal graph nodes
+
+<span class="prompt-comment"># graph/graph.py</span>
+Assemble the full graph:
+
+START → voice_handler (if voice) → image_handler (if image)
+      → memory_load → intent_classifier
+      → data_query (for data intents)
+      → rag_retrieval (for knowledge intents)
+      → escalation_check
+      → response_generator → memory_save → END
+
+Use conditional edges based on intent type.
+Voice/image nodes are entry guards that convert to text first.
+
+<span class="prompt-section-header">== WEBHOOK HANDLERS ==</span>
+
+<span class="prompt-comment"># channels/whatsapp.py</span>
+Create WhatsApp webhook handler:
+- GET /webhook/whatsapp → hub.challenge verification
+- POST /webhook/whatsapp → receive messages
+- Parse Meta's webhook payload:
+  entry[0].changes[0].value.messages[0]
+- Handle message types: text, image, audio, document
+- For audio: download from media URL + transcribe
+- For image: download + vision analysis
+- Send response via POST to:
+  https://graph.facebook.com/v18.0/{phone_number_id}/messages
+- Response immediately with HTTP 200 (process async)
+- Handle read receipts (mark as read)
+- Support WhatsApp template messages for outbound
+
+<span class="prompt-comment"># channels/instagram.py</span>
+Create Instagram DM webhook handler:
+- GET /webhook/instagram → verify token
+- POST /webhook/instagram → receive DMs
+- Parse: entry[0].messaging[0]
+- Support text and image DMs
+- Reply via Graph API: POST /me/messages
+- Handle: messaging_seen, message_reads events
+
+<span class="prompt-comment"># channels/instagram_comments.py</span>
+Create Instagram Comments handler:
+- POST /webhook/instagram → also receives comment events
+- Filter: entry.changes where field == "comments"
+- Extract: comment text, commenter ID, media ID
+- Run through graph → generate reply
+- POST reply to: /{comment-id}/replies
+  with message={response_text}
+- Support: like comments programmatically
+- Handle: hide negative comments (optional flag)
+
+<span class="prompt-comment"># channels/facebook_comments.py</span>
+Create Facebook Comments handler:
+- Listen for: feed webhook subscriptions
+- Capture: comments on page posts
+- Extract: comment message, from.id, post_id
+- Reply via: POST /{comment-id}/comments
+- Support: public replies, private message follow-up
+  (if user is in approved messaging window)
+
+<span class="prompt-comment"># channels/telegram.py</span>
+Create Telegram handler:
+- POST /webhook/telegram → receive updates
+- Use setWebhook API to register Replit URL
+- Handle: message.text, message.photo, message.voice
+- Reply via: POST /bot{token}/sendMessage
+- Support: inline keyboard buttons for quick replies
+- Handle: /start command with welcome flow
+
+<span class="prompt-comment"># channels/web_widget.py</span>
+Create WebSocket + REST web widget handler:
+- POST /chat/message → synchronous chat endpoint
+- WebSocket: ws://host/ws/chat/{session_id} → real-time
+- Return: {response: str, session_id: str, metadata: dict}
+- Generate embed code (see widget section below)
+
+<span class="prompt-section-header">== WEB CHAT WIDGET ==</span>
+
+Create widget/chatbot.html — a floating chat widget
+that can be embedded on ANY website with one line of code:
+
+<span class="prompt-value">&lt;script src="https://YOUR-REPLIT-URL/widget.js"&gt;&lt;/script&gt;</span>
+
+The widget must:
+- Float at bottom-right of any webpage
+- Support text input + file upload (image)
+- Show typing indicator while bot responds
+- Show message timestamps
+- Support voice input (browser MediaRecorder API)
+- Be fully customisable via data-attributes:
+  data-bot-name="My Store Bot"
+  data-primary-color="#1a3a2a"
+  data-welcome-message="Hi! How can I help?"
+  data-position="bottom-right"
+- Store session in localStorage
+- Auto-reconnect on disconnect
+- Mobile responsive (works on all screen sizes)
+
+<span class="prompt-section-header">== INTEGRATIONS ==</span>
+
+<span class="prompt-comment"># integrations/shopify.py</span>
+- get_order_status(order_number: str) → order details dict
+- search_products(query: str, filters: dict) → product list
+- get_product(product_id: str) → full product details
+- check_inventory(variant_id: str) → stock count
+- create_draft_order(items: list) → checkout URL
+- get_customer(email: str) → customer profile
+
+<span class="prompt-comment"># integrations/woocommerce.py</span>
+- Same interface as Shopify above but WooCommerce REST API
+- GET /wp-json/wc/v3/orders?search={order_number}
+- GET /wp-json/wc/v3/products?search={query}
+- GET /wp-json/wc/v3/products?sku={sku}
+
+<span class="prompt-comment"># integrations/custom_api.py</span>
+- Generic REST API caller
+- Config-driven: base_url, auth_type, endpoints
+- Allows connecting ANY system without code changes
+
+<span class="prompt-section-header">== KNOWLEDGE BASE MANAGEMENT ==</span>
+
+Create an endpoint to populate the knowledge base:
+
+POST /knowledge/upload
+- Accept: PDF, TXT, CSV, JSON
+- Extract text (pdfplumber for PDF)
+- Chunk into 500-token segments with 50-token overlap
+- Generate embeddings via text-embedding-3-small
+- Store in knowledge_base table with pgvector
+
+POST /knowledge/sync-shopify
+- Pull all products from Shopify
+- Convert to text: "Product: {title}. Price: {price}.
+  Description: {body_html}. SKU: {sku}."
+- Embed and store in knowledge_base
+- Run nightly via cron job (Replit scheduled jobs)
+
+POST /knowledge/sync-woocommerce
+- Same as above for WooCommerce
+
+DELETE /knowledge/{id}
+- Remove a knowledge entry
+
+<span class="prompt-section-header">== ADMIN DASHBOARD ==</span>
+
+Create dashboard/app.py using Streamlit:
+
+Page 1 — Live Conversations:
+- List all active conversations (real-time refresh)
+- Show channel, user, last message, status
+- Click to view full conversation thread
+- Manual reply button (human takeover mode)
+- Resolve / Escalate buttons
+
+Page 2 — Analytics:
+- Total messages today / this week / this month
+- Messages by channel (pie chart)
+- Top intents (bar chart)
+- Avg response time
+- Escalation rate
+- Peak hours heatmap
+
+Page 3 — Template Manager:
+- List all 100 templates
+- Edit system_prompt for each
+- Enable / disable per template
+- Test template with sample message
+
+Page 4 — Knowledge Base:
+- View all knowledge base entries
+- Upload new documents
+- Sync from Shopify / WooCommerce
+- Delete entries
+
+Page 5 — Settings:
+- API key management
+- Channel enable/disable toggles
+- Business hours config
+- Auto-escalation rules
+
+<span class="prompt-section-header">== 100 TEMPLATE SYSTEM ==</span>
+
+Templates are stored in the chatbot_templates table.
+Each template has:
+- id: unique string (e.g. "ecom_001_order_tracking")
+- name: human-readable name
+- system_prompt: the persona and rules for this bot
+- intents: list of supported intents
+- responses: default response templates for edge cases
+
+Create a template loader that reads from DB on startup.
+The active template is selected per-channel in .env:
+WHATSAPP_TEMPLATE=ecom_001_order_tracking
+INSTAGRAM_TEMPLATE=ecom_002_product_discovery
+
+Generate all 100 templates in a seed_templates.py file
+that populates the DB on first run.
+
+Templates categories:
+- ecom_001 through ecom_025 (ecommerce)
+- support_026 through support_045 (customer support)
+- lead_046 through lead_060 (lead generation)
+- hr_061 through hr_072 (HR / recruitment)
+- health_073 through health_080 (healthcare)
+- edu_081 through edu_088 (education)
+- ops_089 through ops_100 (operations / logistics)
+
+<span class="prompt-section-header">== DEPLOYMENT ==</span>
+
+Configure for Replit Deployments:
+1. Create .replit file:
+   run = "uvicorn main:app --host 0.0.0.0 --port 8080"
+2. Create replit.nix with Python 3.11
+3. Set all .env variables in Replit Secrets tab
+4. Enable "Always On" in Replit Deployments
+5. Use Replit's public URL for all webhooks
+
+The app should start with:
+python -c "from db.models import init_db; init_db()"
+python seed_templates.py
+uvicorn main:app --host 0.0.0.0 --port 8080
+
+<span class="prompt-section-header">== ANTI-HALLUCINATION RULES ==</span>
+
+Enforce these patterns in every node:
+
+RULE 1: The LLM NEVER decides what data is true.
+  - Correct: query DB → inject result → LLM writes sentence
+  - Wrong:   LLM guesses what the order status might be
+
+RULE 2: If data_query returns empty, say so explicitly.
+  - Correct: "I couldn't find order #12345 in our system."
+  - Wrong:   LLM invents a shipping date
+
+RULE 3: RAG context must be injected as system message,
+  NOT as user message. This prevents prompt injection.
+
+RULE 4: Confidence threshold: if intent_confidence < 0.6,
+  ask for clarification instead of guessing.
+
+RULE 5: Never allow the LLM to call external APIs directly.
+  All external calls are Python code in data_query.py.
+
+<span class="prompt-section-header">== BUILD ORDER ==</span>
+
+Build in this exact order:
+1. requirements.txt + .env template
+2. database/models.py + init_db()
+3. graph/state.py
+4. graph/nodes/ (all 8 nodes)
+5. graph/graph.py (assemble)
+6. channels/ (start with whatsapp.py, then others)
+7. integrations/ (shopify.py first)
+8. main.py (FastAPI app + route all channels)
+9. widget/ (chatbot.html + widget.js)
+10. seed_templates.py (all 100 templates)
+11. dashboard/app.py (Streamlit)
+12. Test each channel with curl commands
+
+After building, provide:
+- curl test commands for each webhook
+- Step-by-step Meta developer console setup
+- Telegram BotFather setup commands
+- Database migration commands
+- How to run the Streamlit dashboard
+- How to embed the web widget on any site
+- How to sync products from Shopify
+
+NOW BEGIN BUILDING. Start with requirements.txt,
+then proceed in the build order above.
+</span></div>
+
+  <h3>Quick Test — Verify Each Channel Works</h3>
+  <div class="prompt-block" style="max-height:300px;overflow-y:auto;">
+<div class="prompt-label"><span>CURL COMMANDS — TEST YOUR WEBHOOKS</span><button class="copy-btn" id="copy-curl" onclick="copyPrompt('curl-cmds', 'copy-curl')">Copy</button></div>
+<span id="curl-cmds">
+<span class="prompt-comment"># 1. Test WhatsApp webhook verification (Meta sends this first)</span>
+<span class="k">curl</span> <span class="s">"https://YOUR-REPLIT-URL/webhook/whatsapp?hub.mode=subscribe&hub.challenge=TEST123&hub.verify_token=my_custom_verify_token_123"</span>
+<span class="prompt-comment"># Should return: TEST123</span>
+
+<span class="prompt-comment"># 2. Simulate WhatsApp text message</span>
+<span class="k">curl</span> -X POST https://YOUR-REPLIT-URL/webhook/whatsapp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "entry": [{
+      "changes": [{
+        "value": {
+          "messages": [{
+            "from": "923001234567",
+            "type": "text",
+            "text": {"body": "Where is my order #12345?"},
+            "id": "msg_001"
+          }],
+          "metadata": {"phone_number_id": "YOUR_PHONE_ID"}
+        }
+      }]
+    }]
+  }'
+
+<span class="prompt-comment"># 3. Simulate Instagram DM</span>
+<span class="k">curl</span> -X POST https://YOUR-REPLIT-URL/webhook/instagram \
+  -H "Content-Type: application/json" \
+  -d '{
+    "entry": [{
+      "messaging": [{
+        "sender": {"id": "IG_USER_123"},
+        "message": {"text": "Do you have this in red?"}
+      }]
+    }]
+  }'
+
+<span class="prompt-comment"># 4. Simulate Instagram Comment</span>
+<span class="k">curl</span> -X POST https://YOUR-REPLIT-URL/webhook/instagram \
+  -H "Content-Type: application/json" \
+  -d '{
+    "entry": [{
+      "changes": [{
+        "field": "comments",
+        "value": {
+          "from": {"id": "IG_USER_456", "username": "customer_name"},
+          "text": "How much does this cost?",
+          "id": "COMMENT_ID_789",
+          "media": {"id": "POST_MEDIA_ID"}
+        }
+      }]
+    }]
+  }'
+
+<span class="prompt-comment"># 5. Test web widget chat endpoint</span>
+<span class="k">curl</span> -X POST https://YOUR-REPLIT-URL/chat/message \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "What are your shipping charges?",
+    "session_id": "test_session_001"
+  }'
+
+<span class="prompt-comment"># 6. Upload knowledge base document</span>
+<span class="k">curl</span> -X POST https://YOUR-REPLIT-URL/knowledge/upload \
+  -F "file=@your_product_catalog.pdf" \
+  -F "source_type=product"
+
+<span class="prompt-comment"># 7. Sync Shopify products to knowledge base</span>
+<span class="k">curl</span> -X POST https://YOUR-REPLIT-URL/knowledge/sync-shopify
+</span></div>
+</div>
+
+<!-- SECTION 4: 100 TEMPLATES -->
+<div id="templates" class="page-section">
+  <div class="section-eyebrow">Section 04</div>
+  <h2>100 Production-Ready <em>Chatbot Templates</em></h2>
+  <div class="box box-blue">Each template is a complete chatbot persona with: system prompt, intent list, response templates, escalation rules, and platform config. These are stored in your DB and switchable per-channel without code changes.</div>
+  <div class="template-grid" id="template-grid"></div>
+</div>
+
+<!-- SECTION 5: PLATFORM INTEGRATIONS -->
+<div id="platforms" class="page-section">
+  <div class="section-eyebrow">Section 05</div>
+  <h2>Platform Integration <em>Instructions</em></h2>
+
+  <h3>1. WhatsApp Business API — Meta Developer Console</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Create Meta App</h4><p>Go to developers.facebook.com → My Apps → Create App → Business type. Add "WhatsApp" product.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Get Credentials</h4><p>WhatsApp → API Setup → copy <code>Phone Number ID</code> and <code>Temporary Access Token</code>. Paste into your Replit Secrets as <code>WHATSAPP_PHONE_NUMBER_ID</code> and <code>WHATSAPP_TOKEN</code>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Configure Webhook</h4><p>WhatsApp → Configuration → Edit Webhook URL: <code>https://YOUR-REPLIT-URL/webhook/whatsapp</code>. Verify token: <code>my_custom_verify_token_123</code>. Subscribe to: <code>messages</code>.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Permanent Token</h4><p>Create a System User in Business Manager → Generate token with <code>whatsapp_business_messaging</code> permission → Replace temporary token in Secrets.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><h4>Test</h4><p>Send a WhatsApp message to your test number. Check Replit logs for the incoming webhook. You should see the LangGraph state machine process and reply.</p></div></div>
+  </div>
+
+  <h3>2. Instagram DM + Comments</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Same Meta App</h4><p>Add "Instagram" product to your existing Meta app. Connect your Instagram Professional Account.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Webhook Subscriptions</h4><p>Instagram → Webhooks → Subscribe to: <code>messages</code> (for DMs) and <code>comments</code> (for post comments). Callback URL: <code>https://YOUR-REPLIT-URL/webhook/instagram</code>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Permissions</h4><p>Request permissions: <code>instagram_basic</code>, <code>instagram_manage_messages</code>, <code>instagram_manage_comments</code>. For comments reply you need <code>pages_manage_engagement</code>.</p></div></div>
+  </div>
+
+  <h3>3. Facebook Messenger + Comments</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Add Messenger Product</h4><p>Same Meta app → Add Messenger → Connect your Facebook Page.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Webhook</h4><p>Subscribe to <code>messages</code> and <code>feed</code> (for comments). Callback: <code>https://YOUR-REPLIT-URL/webhook/facebook</code>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Page Token</h4><p>Pages → Your Page → Generate Token → paste as <code>META_PAGE_ACCESS_TOKEN</code> in Replit Secrets.</p></div></div>
+  </div>
+
+  <h3>4. Telegram</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Create Bot</h4><p>Open Telegram → search @BotFather → <code>/newbot</code> → choose name → copy token → paste as <code>TELEGRAM_BOT_TOKEN</code>.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Register Webhook</h4><p>Run once: <code>curl "https://api.telegram.org/bot{TOKEN}/setWebhook?url=https://YOUR-REPLIT-URL/webhook/telegram"</code></p></div></div>
+  </div>
+
+  <h3>5. Shopify Integration</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Create Private App</h4><p>Shopify Admin → Apps → Develop apps → Create app → Admin API access scopes: read_orders, read_products, read_customers, write_draft_orders.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Set Credentials</h4><p>Copy API access token → Replit Secrets: <code>SHOPIFY_ACCESS_TOKEN</code> and <code>SHOPIFY_SHOP_URL=yourstore.myshopify.com</code>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Sync Products</h4><p>Run: <code>curl -X POST https://YOUR-REPLIT-URL/knowledge/sync-shopify</code> — this embeds all your products into pgvector so the chatbot can search them in plain English.</p></div></div>
+  </div>
+
+  <h3>6. WordPress / WooCommerce</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>WooCommerce REST API</h4><p>WooCommerce → Settings → Advanced → REST API → Add Key. Set read/write permissions.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Set Credentials</h4><p>Replit Secrets: <code>WOO_URL=https://yoursite.com</code>, <code>WOO_CONSUMER_KEY</code>, <code>WOO_CONSUMER_SECRET</code>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Embed Widget on WordPress</h4><p>WordPress → Appearance → Theme Editor → footer.php → before <code>&lt;/body&gt;</code> add: <code>&lt;script src="https://YOUR-REPLIT-URL/widget.js"&gt;&lt;/script&gt;</code></p></div></div>
+  </div>
+
+  <h3>7. Embed Web Widget Anywhere (1 line)</h3>
+  <div class="prompt-block">
+<div class="prompt-label"><span>EMBED CODE — PASTE BEFORE &lt;/BODY&gt; ON ANY WEBSITE</span><button class="copy-btn" id="copy-widget" onclick="copyPrompt('widget-code', 'copy-widget')">Copy</button></div>
+<span id="widget-code"><span class="prompt-comment">&lt;!-- Shopify: paste in theme.liquid before &lt;/body&gt; --&gt;</span>
+<span class="prompt-comment">&lt;!-- WordPress: paste in footer.php before &lt;/body&gt; --&gt;</span>
+<span class="prompt-comment">&lt;!-- Any HTML: paste before &lt;/body&gt; --&gt;</span>
+
+&lt;script
+  src="https://YOUR-REPLIT-URL/widget.js"
+  data-bot-name="My Store Assistant"
+  data-primary-color="#1a3a2a"
+  data-welcome-message="Hi! I can help you track orders, find products, and answer questions."
+  data-position="bottom-right"
+  data-template="ecom_001_order_tracking"
+  data-language="en"
+&gt;&lt;/script&gt;
+
+<span class="prompt-comment">&lt;!-- For Shopify specifically: --&gt;</span>
+<span class="prompt-comment">&lt;!-- Go to: Online Store → Themes → Edit Code --&gt;</span>
+<span class="prompt-comment">&lt;!-- File: Layout/theme.liquid --&gt;</span>
+<span class="prompt-comment">&lt;!-- Find: &lt;/body&gt;  Paste above it --&gt;</span>
+
+<span class="prompt-comment">&lt;!-- For WordPress: --&gt;</span>
+<span class="prompt-comment">&lt;!-- Install plugin "Header Footer Code Manager" --&gt;</span>
+<span class="prompt-comment">&lt;!-- Or: Appearance → Theme File Editor → footer.php --&gt;</span></span></div>
+
+  <h3>8. Integration Compatibility Matrix</h3>
+  <table class="int-table">
+    <thead><tr><th>Platform</th><th>Order Tracking</th><th>Product Search</th><th>Customer Lookup</th><th>Inventory</th><th>CMS Content</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Shopify</strong></td><td>✅ Native</td><td>✅ Native</td><td>✅ Native</td><td>✅ Native</td><td>✅ Metafields</td></tr>
+      <tr><td><strong>WooCommerce</strong></td><td>✅ REST API</td><td>✅ REST API</td><td>✅ REST API</td><td>✅ REST API</td><td>✅ WP REST</td></tr>
+      <tr><td><strong>Magento 2</strong></td><td>✅ REST API</td><td>✅ REST API</td><td>✅ REST API</td><td>✅ REST API</td><td>⚠️ Custom</td></tr>
+      <tr><td><strong>PrestaShop</strong></td><td>✅ Webservice</td><td>✅ Webservice</td><td>✅ Webservice</td><td>✅ Webservice</td><td>⚠️ Custom</td></tr>
+      <tr><td><strong>HubSpot CRM</strong></td><td>N/A</td><td>N/A</td><td>✅ Contacts API</td><td>N/A</td><td>✅ Deals/Tickets</td></tr>
+      <tr><td><strong>Salesforce</strong></td><td>✅ Cases</td><td>N/A</td><td>✅ Contacts</td><td>N/A</td><td>✅ Knowledge</td></tr>
+      <tr><td><strong>Custom REST API</strong></td><td>✅ Custom</td><td>✅ Custom</td><td>✅ Custom</td><td>✅ Custom</td><td>✅ Custom</td></tr>
+      <tr><td><strong>Google Sheets</strong></td><td>✅ gspread</td><td>✅ gspread</td><td>✅ gspread</td><td>✅ gspread</td><td>✅ gspread</td></tr>
+      <tr><td><strong>Airtable</strong></td><td>✅ API</td><td>✅ API</td><td>✅ API</td><td>✅ API</td><td>✅ API</td></tr>
+      <tr><td><strong>PostgreSQL direct</strong></td><td>✅ SQL</td><td>✅ SQL</td><td>✅ SQL</td><td>✅ SQL</td><td>✅ SQL</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 6: FEATURES -->
+<div id="features" class="page-section">
+  <div class="section-eyebrow">Section 06</div>
+  <h2>Every <em>Feature</em> This System Includes</h2>
+
+  <h4>Core Chatbot Features</h4>
+  <div class="feature-list">
+    <div class="feature-item">Multi-turn conversation memory (Redis, 24hr TTL)</div>
+    <div class="feature-item">Intent classification with 15+ business intents</div>
+    <div class="feature-item">RAG — semantic search across millions of records</div>
+    <div class="feature-item">Plain English database queries (no LLM guessing)</div>
+    <div class="feature-item">Voice message transcription (Whisper API)</div>
+    <div class="feature-item">Image understanding (Claude Vision API)</div>
+    <div class="feature-item">Document analysis (PDF/Word sent by user)</div>
+    <div class="feature-item">Multilingual support (any language Claude supports)</div>
+    <div class="feature-item">Human escalation with admin notification</div>
+    <div class="feature-item">Business hours auto-reply (outside hours message)</div>
+    <div class="feature-item">Quick reply buttons (Telegram, Web widget)</div>
+    <div class="feature-item">Typing indicators on web widget</div>
+    <div class="feature-item">Read receipts on WhatsApp</div>
+    <div class="feature-item">Conversation history download (admin)</div>
+    <div class="feature-item">A/B test system prompts per template</div>
+    <div class="feature-item">Anti-hallucination enforcement layer</div>
+  </div>
+
+  <h4>Social Media — Comment Reply</h4>
+  <div class="feature-list">
+    <div class="feature-item">Auto-reply to Instagram post comments</div>
+    <div class="feature-item">Auto-reply to Facebook post comments</div>
+    <div class="feature-item">Like positive comments automatically</div>
+    <div class="feature-item">Hide negative/spam comments (optional)</div>
+    <div class="feature-item">DM commenter privately after replying publicly</div>
+    <div class="feature-item">Detect comment intent (question vs complaint vs spam)</div>
+    <div class="feature-item">Custom reply rules per post type or product</div>
+    <div class="feature-item">Rate limiting (max X auto-replies per hour)</div>
+  </div>
+
+  <h4>Admin + Operations</h4>
+  <div class="feature-list">
+    <div class="feature-item">Streamlit dashboard — all conversations live</div>
+    <div class="feature-item">Analytics: messages, intents, channels, peak hours</div>
+    <div class="feature-item">Human takeover mode (admin types, bot pauses)</div>
+    <div class="feature-item">Template manager — switch bot persona per channel</div>
+    <div class="feature-item">Knowledge base upload (PDF, CSV, TXT, JSON)</div>
+    <div class="feature-item">Auto-sync products from Shopify / WooCommerce</div>
+    <div class="feature-item">Webhook retry queue (Celery + Redis)</div>
+    <div class="feature-item">API rate limit handling with backoff</div>
+    <div class="feature-item">Conversation tagging and search</div>
+    <div class="feature-item">Export conversations to CSV</div>
+  </div>
+</div>
+
+<!-- SECTION 7: DEPLOY GUIDE -->
+<div id="deploy" class="page-section">
+  <div class="section-eyebrow">Section 07</div>
+  <h2>Deploy to <em>Production</em> on Replit</h2>
+
+  <div class="box box-green">
+    <strong>Cost at launch:</strong> Replit Core plan ($25/mo) + Neon PostgreSQL free + Upstash Redis free + Anthropic API ($0.003/1k tokens) = <strong>~$25–40/mo</strong> for unlimited channels. Compare: hiring a developer to maintain n8n flows = $500–2,000/mo.
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Create Neon PostgreSQL (free)</h4><p>neon.tech → New Project → copy connection string → Replit Secrets: DATABASE_URL. Run: <code>alembic upgrade head</code> to create all tables. Run: <code>python seed_templates.py</code> for 100 templates.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Enable pgvector extension</h4><p>In Neon SQL editor: <code>CREATE EXTENSION IF NOT EXISTS vector;</code>. This enables semantic search for your product catalog.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Create Upstash Redis (free)</h4><p>upstash.com → New Database → copy Redis URL → Replit Secrets: REDIS_URL. This stores conversation memory per user session.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Set all Secrets in Replit</h4><p>Replit → Secrets tab → paste all API keys. Never put keys in code. Replit injects them as environment variables at runtime.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><h4>Deploy</h4><p>Replit → Deployments tab → Deploy. Toggle "Always On". Your webhook URL is: <code>https://YOUR-PROJECT.replit.app</code>. This URL never sleeps — 24/7 uptime.</p></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-content"><h4>Register webhooks on all platforms</h4><p>Use your Replit deployment URL to register with Meta (WhatsApp + Instagram + Facebook), Telegram, and any other channel. Run the CURL verification commands from Section 03.</p></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-content"><h4>Sync your product catalog</h4><p>Run: <code>POST /knowledge/sync-shopify</code> or upload your product CSV via <code>POST /knowledge/upload</code>. Products are embedded and stored in pgvector — chatbot can now search millions of products in plain English.</p></div></div>
+    <div class="step"><div class="step-num">8</div><div class="step-content"><h4>Embed web widget</h4><p>Copy the embed script from Section 05 → paste into your Shopify theme.liquid or WordPress footer.php. The chatbot widget appears on your site immediately.</p></div></div>
+    <div class="step"><div class="step-num">9</div><div class="step-content"><h4>Launch Streamlit dashboard</h4><p>Replit → New tab → run: <code>streamlit run dashboard/app.py --server.port 8501</code>. Access at: <code>https://YOUR-PROJECT.replit.app:8501</code>. Monitor all conversations live.</p></div></div>
+    <div class="step"><div class="step-num">10</div><div class="step-content"><h4>Download your code</h4><p>Replit → three dots menu → Download as ZIP. This gives you the complete production-ready codebase to run on any server: your own VPS, Railway, Render, or keep it on Replit.</p></div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">OMNICHANNEL AI CHATBOT — REPLIT BUILD GUIDE</div>
+  <div class="footer-note">LangGraph + FastAPI + PostgreSQL + pgvector — Production Ready</div>
+</footer>
+
+<script>
+const templates = [
+  // ECOMMERCE 1-25
+  ["ecom_001","Order Tracking Bot","Answers 'where is my order?' with real Shopify/WooCommerce data. Handles order number, email, and phone lookups. Sends tracking links.","ecom","Ecommerce"],
+  ["ecom_002","Product Discovery Assistant","Understands natural language product search: 'red dress under $50, size M'. Returns top 5 matches with images and buy links.","ecom","Ecommerce"],
+  ["ecom_003","Cart Recovery Bot","Sends WhatsApp/Instagram DM to abandoned cart users. Offers discount code. Handles objections. Creates checkout link.","ecom","Ecommerce"],
+  ["ecom_004","Return & Refund Handler","Processes return requests: captures order number, reason, photo. Creates return ticket. Sends prepaid label link.","ecom","Ecommerce"],
+  ["ecom_005","Product Recommendations AI","'What would go with this?' Suggests related products using purchase history + catalog knowledge base.","ecom","Ecommerce"],
+  ["ecom_006","Stock Availability Checker","Real-time stock queries: 'Do you have Nike Air Max size 10 in black?' Hits live inventory. Offers waitlist.","ecom","Ecommerce"],
+  ["ecom_007","Flash Sale Announcer","Sends timed flash sale messages on WhatsApp broadcast. Handles purchase inquiries during sale. Countdown timer.","ecom","Ecommerce"],
+  ["ecom_008","Subscription Box Manager","Let customers skip, pause, swap items, or cancel subscription via WhatsApp. Updates Stripe subscription in real-time.","ecom","Ecommerce"],
+  ["ecom_009","B2B Wholesale Inquiry Bot","Qualifies wholesale buyers: company, quantity, location. Creates quote. Routes to sales team if high value.","lead","Lead Gen"],
+  ["ecom_010","Product Review Collector","Post-purchase: asks for review via WhatsApp. Collects rating + text. Pushes to Google Reviews / Trustpilot.","ecom","Ecommerce"],
+  ["ecom_011","Gift Finder Bot","'I need a gift for my wife, budget $100, she likes skincare.' Returns 5 curated gift options with wrapping upsell.","ecom","Ecommerce"],
+  ["ecom_012","Size Guide Assistant","Interactive size recommendation: collects measurements, suggests size. Reduces returns by 40%.","ecom","Ecommerce"],
+  ["ecom_013","Pre-Order Handler","Manages pre-order inquiries, deposit payments, estimated delivery dates, and waitlist queue.","ecom","Ecommerce"],
+  ["ecom_014","Loyalty Points Bot","'How many points do I have?' Real-time points balance, redemption options, tier status.","ecom","Ecommerce"],
+  ["ecom_015","Complaint Resolution Bot","Handles angry customers: empathy-first responses, escalation detection, compensation offers, manager alert.","support","Support"],
+  ["ecom_016","Upsell / Cross-sell Engine","At checkout confirmation: 'Customers also bought…' Offers complementary items via WhatsApp.","ecom","Ecommerce"],
+  ["ecom_017","Delivery Slot Booking","Books delivery time slots for local delivery businesses. Checks availability, confirms, sends reminder.","ecom","Ecommerce"],
+  ["ecom_018","Product Launch Waitlist","Captures email/phone for new product waitlist. Sends launch notification. Drives pre-sale traffic.","lead","Lead Gen"],
+  ["ecom_019","Influencer Gifting Bot","Influencers submit product request via IG DM. Bot qualifies (followers, engagement), approves, creates order.","ecom","Ecommerce"],
+  ["ecom_020","International Shipping Bot","Quotes shipping costs per country. Handles customs questions. Calculates duties estimate.","ecom","Ecommerce"],
+  ["ecom_021","Payment Issue Handler","Handles 'my payment failed' queries. Checks Stripe status, resends payment link, offers alternative methods.","support","Support"],
+  ["ecom_022","Dropshipping Supplier Bot","For dropship businesses: queries supplier stock, creates purchase order, tracks fulfillment.","ops","Operations"],
+  ["ecom_023","Digital Product Delivery Bot","Sends download links for digital products. Handles re-send requests. License key management.","ecom","Ecommerce"],
+  ["ecom_024","Wholesale Price Calculator","B2B pricing: enter quantity → returns tiered price + minimum order + lead time. Creates formal quote PDF.","lead","Lead Gen"],
+  ["ecom_025","Post-Purchase Experience Bot","Thank you message + usage tips + care instructions + community invite. 30-day follow-up sequence.","ecom","Ecommerce"],
+
+  // SUPPORT 26-45
+  ["support_026","Tier-1 Tech Support Bot","Handles first-line technical support with decision-tree troubleshooting. Escalates unresolved to human.","support","Support"],
+  ["support_027","SaaS Onboarding Guide","Step-by-step onboarding for SaaS products. Sends tutorial links, answers setup questions, tracks completion.","support","Support"],
+  ["support_028","Password Reset Helper","Guides users through password reset. Handles account lockout. Verifies identity before sending reset link.","support","Support"],
+  ["support_029","Billing Support Bot","Handles invoice queries, subscription upgrades, failed payment issues, refund requests.","support","Support"],
+  ["support_030","IT Helpdesk Bot","Internal IT support: password resets, software install requests, VPN issues, hardware requests.","support","Support"],
+  ["support_031","Internet Service Provider Bot","Handles outage queries, speed test requests, modem reset guide, technician scheduling.","support","Support"],
+  ["support_032","Bank / Fintech Support Bot","Answers account balance, transaction history, card block, dispute filing. NEVER returns real data — only guides.","support","Support"],
+  ["support_033","Insurance Claims Guide","Guides through claim filing process. Collects incident details. Documents required. Status updates.","support","Support"],
+  ["support_034","Legal Inquiry Pre-Screener","Collects case details, qualifies legal enquiry, books consultation. Never gives legal advice.","support","Support"],
+  ["support_035","Warranty Claim Handler","Verifies purchase date, describes fault, creates warranty ticket, arranges collection or replacement.","support","Support"],
+  ["support_036","Utility Company Bot","Meter reading submission, bill queries, payment plans, outage reporting, new connection requests.","support","Support"],
+  ["support_037","Logistics Tracking Bot","Track shipments across 50+ couriers via TrackingMore API. Plain English: 'where is my package?'","support","Support"],
+  ["support_038","Hotel Guest Services Bot","Room service orders, housekeeping requests, local recommendations, checkout requests.","support","Support"],
+  ["support_039","Restaurant Order Bot","Take orders via WhatsApp, confirm, send to kitchen via webhook, provide ETA, handle modifications.","support","Support"],
+  ["support_040","Property Management Bot","Maintenance requests, rent payment confirmation, lease queries, utility setup guidance.","support","Support"],
+  ["support_041","Event RSVP + Info Bot","Handles event registration, agenda questions, venue directions, dietary preferences, ticket resend.","support","Support"],
+  ["support_042","Pharmacy Order Bot","Prescription refill requests, medicine availability, delivery scheduling, reminders.","support","Support"],
+  ["support_043","Gym Membership Bot","Class bookings, membership upgrade, freeze account, personal trainer booking, timetable queries.","support","Support"],
+  ["support_044","Car Dealership Bot","Service appointment booking, price quotes, test drive scheduling, parts availability.","support","Support"],
+  ["support_045","Airport / Travel Bot","Flight status, check-in guide, lounge access info, baggage allowance, transfer booking.","support","Support"],
+
+  // LEAD GEN 46-60
+  ["lead_046","Real Estate Lead Qualifier","Collects buyer/renter requirements: budget, area, bedrooms. Scores lead, books viewing, alerts agent.","lead","Lead Gen"],
+  ["lead_047","Mortgage Pre-Qualification Bot","Collects income, expenses, loan amount. Gives indicative eligibility. Books with mortgage advisor.","lead","Lead Gen"],
+  ["lead_048","Insurance Quote Bot","Motor/health/property insurance: collects details, returns indicative quote, books call with agent.","lead","Lead Gen"],
+  ["lead_049","SaaS Trial Signup Bot","Qualifies trial signups: company size, use case, budget. Routes enterprise leads to sales, SMB to self-serve.","lead","Lead Gen"],
+  ["lead_050","Event Sponsorship Lead Bot","Qualifies sponsorship enquiries: budget, audience match, objectives. Returns sponsorship packages PDF.","lead","Lead Gen"],
+  ["lead_051","Franchise Inquiry Bot","Captures franchise interest: location, capital, background. Sends information pack. Books discovery call.","lead","Lead Gen"],
+  ["lead_052","Agency New Business Bot","Qualifies new client enquiries: service needed, budget, timeline. Scores and routes to right account manager.","lead","Lead Gen"],
+  ["lead_053","Construction Quote Bot","Collects project details: type, size, location, timeline. Gives ballpark estimate. Books site survey.","lead","Lead Gen"],
+  ["lead_054","Solar Panel Enquiry Bot","Qualifies solar leads: property type, roof size, monthly bill. Calculates ROI estimate. Books survey.","lead","Lead Gen"],
+  ["lead_055","Wedding Venue Bot","Captures wedding details: date, guest count, budget. Checks availability. Books showroom visit.","lead","Lead Gen"],
+  ["lead_056","Recruitment Agency Bot","Candidates: capture CV details, preferred roles. Clients: capture vacancy details. Match and notify.","lead","Lead Gen"],
+  ["lead_057","Business Loan Qualifier","Captures turnover, years trading, loan purpose. Pre-qualifies. Routes to appropriate lender product.","lead","Lead Gen"],
+  ["lead_058","Fitness / Gym Lead Capture","Free trial signup, fitness goal assessment, class recommendation, membership offer.","lead","Lead Gen"],
+  ["lead_059","Cleaning Service Quoter","Property type, rooms, frequency, special requirements → instant price → booking calendar.","lead","Lead Gen"],
+  ["lead_060","Educational Course Advisor","Understands student goals → recommends courses → collects contact → routes to admissions.","lead","Lead Gen"],
+
+  // HR 61-72
+  ["hr_061","Job Application Screener","Collects application, pre-screens qualifications, schedules interview, sends confirmation email.","hr","HR & Recruit"],
+  ["hr_062","Employee Onboarding Bot","First-day checklist, IT setup guide, team intros, policy Q&A, HR document submission.","hr","HR & Recruit"],
+  ["hr_063","Leave Request Handler","Staff apply for leave via WhatsApp. Bot checks leave balance (HR system), routes for approval.","hr","HR & Recruit"],
+  ["hr_064","Payslip Query Bot","'When is payday?' 'My payslip is wrong.' Routes to HR with details. Never shares salary data.","hr","HR & Recruit"],
+  ["hr_065","Training & Development Bot","Course catalogue, enrolment, completion tracking, certification reminders.","hr","HR & Recruit"],
+  ["hr_066","Internal IT Helpdesk","Employee reports IT issues. Triage, ticket creation, priority setting, technician assignment.","hr","HR & Recruit"],
+  ["hr_067","Expense Claim Bot","Employee submits expense via WhatsApp: amount, category, receipt photo. Creates expense report.","hr","HR & Recruit"],
+  ["hr_068","Anonymous Feedback Bot","Allows anonymous staff feedback. Aggregates themes. Reports to HR without revealing identity.","hr","HR & Recruit"],
+  ["hr_069","Shift Scheduling Bot","Staff check their schedule, request shift swaps, call in sick. Manager gets notified.","hr","HR & Recruit"],
+  ["hr_070","Exit Interview Bot","Structured exit interview via WhatsApp. Captures departure reasons. Routes report to HR.","hr","HR & Recruit"],
+  ["hr_071","Performance Review Bot","Collects self-assessment responses, sends to manager, aggregates 360 feedback.","hr","HR & Recruit"],
+  ["hr_072","Benefits Enquiry Bot","Answers questions about health insurance, pension, perks. Links to policy documents.","hr","HR & Recruit"],
+
+  // HEALTHCARE 73-80
+  ["health_073","Appointment Booking Bot","Book doctor/dentist appointments. Captures symptoms. Checks calendar. Sends confirmation + reminder.","health","Healthcare"],
+  ["health_074","Prescription Reminder Bot","Sends daily medication reminders. Handles refill requests. Alerts if missed doses.","health","Healthcare"],
+  ["health_075","Symptom Pre-Screener","Collects symptoms before appointment. Never diagnoses. Suggests GP/A&E/pharmacy based on urgency.","health","Healthcare"],
+  ["health_076","Lab Results Notifier","Notifies patient when results are ready. Provides booking to discuss with doctor.","health","Healthcare"],
+  ["health_077","Mental Health Check-in Bot","Daily mood check-in, coping strategy suggestions, crisis line routing, journal prompts.","health","Healthcare"],
+  ["health_078","Vaccination Reminder Bot","Tracks vaccination schedule, sends reminders, books booster appointments.","health","Healthcare"],
+  ["health_079","Dietitian / Nutrition Bot","Collects dietary goals, allergies, food preferences → generates weekly meal plan → tracks progress.","health","Healthcare"],
+  ["health_080","Physiotherapy Exercise Guide","Post-treatment exercise reminders with video links. Progress tracking. Pain level check-in.","health","Healthcare"],
+
+  // EDUCATION 81-88
+  ["edu_081","Student Admissions Bot","Guides prospective students: course info, entry requirements, application process, campus tours.","edu","Education"],
+  ["edu_082","Homework Helper Bot","Students submit questions. Bot provides guided hints (not full answers). Subject-specific knowledge base.","edu","Education"],
+  ["edu_083","Parent Communication Bot","School announcements, fee reminders, event notifications, absence reporting, report card alerts.","edu","Education"],
+  ["edu_084","Course Q&A Bot","For online course platforms: answers course content questions from RAG over course material.","edu","Education"],
+  ["edu_085","Exam Preparation Bot","Quiz mode: generates practice questions from syllabus. Tracks weak areas. Suggests study plan.","edu","Education"],
+  ["edu_086","Library Bot","Book search, availability, reservation, due date reminders, overdue fine queries.","edu","Education"],
+  ["edu_087","Scholarship Finder Bot","Collects student profile → matches to eligible scholarships → guides through application.","edu","Education"],
+  ["edu_088","Language Learning Bot","Daily vocabulary, grammar exercises, conversation practice, pronunciation guidance.","edu","Education"],
+
+  // OPERATIONS 89-100
+  ["ops_089","Inventory Management Bot","Stock level queries, low-stock alerts, reorder suggestions, supplier order creation.","ops","Operations"],
+  ["ops_090","Logistics Coordination Bot","Coordinate pickups, track shipments, manage driver assignments, delivery exceptions.","ops","Operations"],
+  ["ops_091","Supplier Communication Bot","Send POs to suppliers via WhatsApp. Track confirmation. Handle delivery delays.","ops","Operations"],
+  ["ops_092","Quality Control Bot","Field staff submit QC checks via photo + form on WhatsApp. Auto-generates QC report.","ops","Operations"],
+  ["ops_093","Field Service Technician Bot","Techs receive job assignments. Submit completion photos. Log parts used. Request support.","ops","Operations"],
+  ["ops_094","Fleet Management Bot","Drivers report issues, fuel costs, mileage. Auto-creates maintenance reminders. Route queries.","ops","Operations"],
+  ["ops_095","Retail Store Operations Bot","Head office sends store updates. Store staff report issues, sales figures, stock discrepancies.","ops","Operations"],
+  ["ops_096","Emergency Response Coordinator","Crisis management: broadcasts alerts, collects status updates from field teams, escalates to command.","ops","Operations"],
+  ["ops_097","Compliance Audit Bot","Guides staff through compliance checklist. Collects evidence photos. Generates audit report.","ops","Operations"],
+  ["ops_098","Meeting Scheduler Bot","'Schedule a meeting with John for next week' → checks calendars → proposes times → books.","ops","Operations"],
+  ["ops_099","Finance Approval Bot","Purchase requests submitted via WhatsApp → routed to approver → approved/rejected → notification.","ops","Operations"],
+  ["ops_100","Daily Standup Bot","Every morning: pings team for standup updates. Collects blockers. Posts summary to Slack/email.","ops","Operations"],
+];
+
+function buildTemplates() {
+  const grid = document.getElementById('template-grid');
+  const tagMap = {
+    ecom: ['ecom','tag-ecom'],
+    support: ['support','tag-support'],
+    lead: ['lead','tag-lead'],
+    hr: ['hr','tag-hr'],
+    health: ['health','tag-health'],
+    edu: ['edu','tag-edu'],
+    ops: ['ops','tag-ops'],
+  };
+  grid.innerHTML = templates.map((t, i) => {
+    const [id, name, desc, cat, label] = t;
+    const [cardClass, tagClass] = tagMap[cat];
+    return `<div class="template-card ${cardClass}">
+      <div class="tc-num">${String(i+1).padStart(3,'0')} · ${id}</div>
+      <div class="tc-title">${name}</div>
+      <div class="tc-desc">${desc}</div>
+      <span class="tc-tag ${tagClass}">${label}</span>
+    </div>`;
+  }).join('');
+}
+buildTemplates();
+
+function copyPrompt(spanId, btnId) {
+  const text = document.getElementById(spanId).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById(btnId);
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2500);
+  });
+}
+</script>
+</body>
+</html>
